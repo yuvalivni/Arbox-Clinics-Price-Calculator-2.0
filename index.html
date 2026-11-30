@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arbox Clinics | מחשבון הצעת מחיר v5.17</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arbox Clinics | מחשבון הצעת מחיר v5.19</title>
 <style>
 :root{--navy:#00173f;--blue:#5c7df2;--sky:#f1f5ff;--mint:#bdf5ca;--aqua:#9ed9d7;--green:#5ebf9b;--border:#dce5f1;--muted:#66758a;--bg:#f5f8fc;--warn:#fff8e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Hebrew",sans-serif;color:#152238}.wrap{max-width:1450px;margin:auto;padding:26px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#00173f 0%,#102d65 58%,#5c7df2 100%);color:#fff;border-radius:22px;padding:27px 30px;margin-bottom:20px;box-shadow:0 14px 35px #00173f24;min-height:112px}.hero:after{content:"";position:absolute;inset:auto -60px -100px auto;width:290px;height:210px;background:radial-gradient(circle at 30% 35%,#bdf5ca 0,#9ed9d7 34%,#5c7df2 72%,transparent 73%);opacity:.22;border-radius:50%}.hero-copy{padding-left:230px;position:relative;z-index:2}.brand-logo{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:185px;max-height:78px;object-fit:contain;background:#fff;border-radius:14px;padding:9px 12px;box-shadow:0 6px 18px #00173f24;z-index:3}.hero h1{margin:0 0 7px;font-size:29px}.hero p{margin:0;opacity:.82}.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px}.panel,.summary{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 5px 18px #183b6420}.panel{padding:22px;margin-bottom:18px}.summary{padding:20px;position:sticky;top:18px;height:max-content}.section-title{font-size:20px;font-weight:800;color:var(--navy);margin:0 0 16px;border-bottom:1px solid var(--border);padding-bottom:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#41536b}.field input,.field select{width:100%;border:1px solid #ccd8e6;border-radius:10px;padding:11px;background:#fff;font-size:14px}.mods{display:flex;flex-direction:column;gap:10px}.mod-row{display:grid;grid-template-columns:1fr;gap:10px}.mod-row.pair{grid-template-columns:repeat(2,1fr)}.mod{border:1px solid var(--border);border-radius:13px;padding:13px;background:#fbfdff}.mod-head{display:flex;align-items:center;gap:8px;font-weight:700}.mod input[type=checkbox]{width:17px;height:17px}.sub{margin-top:10px}.sub input,.sub select{width:100%;padding:8px;border:1px solid #d3deea;border-radius:8px}.hint{font-size:12px;color:var(--muted);margin-top:5px}.price{font-size:12px;color:var(--blue);font-weight:700;margin-top:5px}.kpi{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}.kpi .label{font-size:12px;color:var(--muted)}.kpi .val{font-size:25px;font-weight:800;color:var(--navy);margin-top:3px}.kpi.primary{background:linear-gradient(135deg,#f1f5ff,#edf8ff);border-color:#c8d5fb}.kpi.one{background:linear-gradient(135deg,#f1fff5,#effcfb);border-color:#c8eed5}.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #e4ebf3;font-size:14px}.line:last-child{border:0}.tag{display:inline-block;background:#eef2ff;color:#3f5fc5;border-radius:99px;padding:4px 8px;font-size:11px}.warn{background:var(--warn);border:1px solid #f0d68d;padding:11px;border-radius:10px;font-size:13px;margin-top:10px}.hidden{display:none!important}.output{background:#f8fbff;border:1px solid #dce8f7;border-radius:12px;padding:13px;white-space:pre-line;line-height:1.65;font-size:13px}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.btn.copy{background:linear-gradient(90deg,var(--navy),#294b9b);color:#fff;width:100%;margin-top:10px}.small{font-size:12px;color:var(--muted)}@media(max-width:1050px){.layout{grid-template-columns:1fr}.summary{position:static}.grid{grid-template-columns:1fr 1fr}}@media(max-width:650px){.wrap{padding:10px}.grid,.mod-row.pair{grid-template-columns:1fr}.hero{border-radius:14px;padding:22px 18px}.brand-logo{position:static;transform:none;width:145px;margin-bottom:14px}.hero-copy{padding-left:0}}
 
@@ -617,7 +617,7 @@
  .p-sheet .p-clearing-terms .p-clearing-note{font-size:8.5pt!important;margin:4pt 0!important}
 }
 </style>
-<meta name="arbox-calculator-version" content="5.16">
+<meta name="arbox-calculator-version" content="5.19">
 <style id="arboxCustomFeaturePriceV516">
 /* v5.16: integrated inline discount controls, no activation toggle or extra panel. */
 .mod .module-scope{display:flex;align-items:center;gap:10px 13px;flex-wrap:wrap;padding:10px 12px;min-height:43px}
@@ -725,7 +725,7 @@
 const CORE=99, USER=59, RATE=350;
 const mods=[
 {id:'finance',name:'הנהלת חשבונות (חשבוניות)',type:'check',price:40,impl:.5,extra:`<div class="hint" style="margin-bottom:8px">הפיצ׳ר כולל הפקת חשבוניות ומסמכים חשבונאיים מתוך המערכת בלבד. שירותי סליקה, עמלות סליקה וחיבור לספק סליקה חיצוני אינם כלולים במחיר.</div><label><input type="checkbox" id="financeClearing"> הלקוח צריך גם חיבור לסליקה נפרד מול ספק חיצוני</label><div id="financeProviderWrap" class="hidden" style="margin-top:8px"><label>חברת סליקה</label><select id="financeProvider"><option value="GROW">GROW</option><option value="פלאקארד">פלאקארד</option></select></div><div id="financeClearingPlans" class="clearing-plan-controls hidden" aria-label="פרטי מסלול סליקה">
- <div id="financeGrowPlanBox"><label for="financeGrowPlan">מסלול Grow (עמלת סליקה)</label><select id="financeGrowPlan"><option value="basic">בייסיק — 0.9%</option><option value="standard">סטנדרט — 0.75%</option><option value="pro">פרו — 0.69%</option></select><div class="clearing-plan-hint" id="financeGrowIncludedHint" aria-live="polite">דמי השירות החודשיים כוללים 100 עסקאות בחודש. החל מהעסקה ה־101 תוספת 0.50 ₪ לעסקה.</div><label class="clearing-bit-choice"><input type="checkbox" id="financeGrowBit"> הוספת סליקה ב־Bit (+0.2% עמלה)</label></div>
+ <div id="financeGrowPlanBox"><label for="financeGrowPlan">מסלול Grow (עמלת סליקה)</label><select id="financeGrowPlan"><option value="basic">בייסיק — 0.9%</option><option value="standard">סטנדרט — 0.75%</option><option value="pro">פרו — 0.69%</option></select><div class="clearing-plan-hint" id="financeGrowIncludedHint" aria-live="polite">דמי השירות החודשיים כוללים 100 עסקאות בחודש. החל מהעסקה ה־101 תוספת 0.50 ₪ לעסקה.</div><div class="clearing-plan-hint" id="financeGrowBitTerms">תנאי קבוע ב־Grow: על עסקאות שמבוצעות באמצעות bit חלה תוספת עמלה של 0.2 נקודות אחוז לעמלת הסליקה של המסלול. אין צורך לבחור או להפעיל תוספת נפרדת.</div></div>
  <div id="financePelecardPlanBox" class="hidden"><label for="financePelecardPlan">מסלול Pelecard</label><select id="financePelecardPlan"><option value="single">מסוף יחיד, ללא הוראות קבע — 85 ₪ לחודש</option><option value="dual">שני מסופים, כולל הוראות קבע — 145 ₪ לחודש</option></select></div>
  <div class="clearing-plan-hint">תנאי העמלות והסליקה יוצגו בהצעת המחיר בנפרד מדמי Arbox; המחירים לפני מע״מ.</div>
 </div>`,implFn:()=>q('financeClearing')?.checked?.75:.5},
@@ -738,7 +738,7 @@ const mods=[
 {id:'courses',name:'ניהול חוגים/קורסים',type:'qty',priceFn:tier,impl:1.15},
 {id:'groupsessions',name:'מפגשים קבוצתיים',type:'qty',priceFn:tier,impl:1},
 {id:'rooms',name:'ניהול חדרים',type:'qty',priceFn:q=>q?29+Math.max(0,q-3)*10:0,implFn:q=>q>=4?.15:0,extra:`<label><input type="checkbox" id="roomRent"> מתבצעת השכרת חדרים</label>`,extraImpl:()=>q('roomRent')?.checked?1.5:0,hint:'עד 3 חדרים: 29 ₪; כל חדר נוסף: +10 ₪'},
-{id:'subs',name:'ניהול מנויים',type:'check',price:29,impl:.5},
+{id:'subs',name:'הוראות קבע',type:'check',price:29,impl:.5},
 {id:'crm',name:'CRM',type:'check',price:150,impl:.5,hint:'כולל מודול משימות וגישה ל־API עד 500 קריאות'},
 {id:'tasks',name:'רק מודול משימות',type:'check',price:19,impl:0,hint:'ללקוחות שאינם לוקחים CRM'},
 {id:'custom',name:'הרחבת שדות מותאמים אישית',type:'check',price:89,impl:.25},
@@ -832,7 +832,7 @@ function activeClearingTerms(){
   return {company:'Pelecard',plan:plan.name,fee:plan.fee,rate:'עד 0.8%',pelecard:true};
  }
  const plan=clearingGrowPlans[q('financeGrowPlan')?.value]||clearingGrowPlans.basic;
- return {company:'Grow',plan:plan.name,rate:plan.rate,fee:plan.fee,threshold:plan.threshold,includedTransactions:plan.threshold-1,bit:!!q('financeGrowBit')?.checked,pelecard:false};
+ return {company:'Grow',plan:plan.name,rate:plan.rate,fee:plan.fee,threshold:plan.threshold,includedTransactions:plan.threshold-1,bit:true,pelecard:false};
 }
 function clearingTermsForQuote(){
  const info=activeClearingTerms();
@@ -853,7 +853,7 @@ function clearingTermsForQuote(){
   <table class="p-clearing-rate-table"><tbody><tr><td><strong>עמלת סליקה לעסקה</strong><br><span>${info.rate} מכל עסקה</span></td><td><strong>דמי שירות חודשיים</strong><br><span>${money(info.fee)} לחודש · כולל ${info.includedTransactions} עסקאות בחודש</span></td></tr></tbody></table>
   <ul class="p-clearing-list">
    <li>דמי השירות החודשיים כוללים ${info.includedTransactions} עסקאות בחודש. החל מהעסקה ה־${info.threshold}: תוספת של 0.50 ₪ לכל עסקה.</li>
-   <li>${info.bit?'סליקה ב־Bit נכללת בבחירה זו, בתוספת עמלה של 0.2% לעסקאות Bit.':'ניתן להוסיף סליקה באמצעות Bit בתוספת עמלה של 0.2% (לא נבחרה בהצעה זו).'}</li>
+   <li>תנאי קבוע בכל מסלולי Grow: לעסקאות שמבוצעות באמצעות bit מתווספת עמלה של 0.2 נקודות אחוז לעמלת הסליקה של המסלול. התוספת חלה על עסקאות bit בלבד.</li>
    <li>פתיחת מסלול Grow ללא עלות הקמה.</li>
   </ul>
   <h3>ארנק דיגיטלי והעברת הכספים</h3>
@@ -1009,7 +1009,7 @@ q('financeGrowPlanBox')?.classList.toggle('hidden',!financeNeedsClearing||!clear
 q('financePelecardPlanBox')?.classList.toggle('hidden',!financeNeedsClearing||clearingIsGrow);
 const selectedGrow=clearingGrowPlans[q('financeGrowPlan')?.value]||clearingGrowPlans.basic;
 if(q('financeGrowIncludedHint'))q('financeGrowIncludedHint').textContent=`דמי השירות החודשיים כוללים ${selectedGrow.threshold-1} עסקאות בחודש. החל מהעסקה ה־${selectedGrow.threshold} תוספת 0.50 ₪ לכל עסקה.`;
-for(const id of ['financeGrowPlan','financeGrowBit'])if(q(id))q(id).disabled=!financeNeedsClearing||!clearingIsGrow;
+if(q('financeGrowPlan'))q('financeGrowPlan').disabled=!financeNeedsClearing||!clearingIsGrow;
 if(q('financePelecardPlan'))q('financePelecardPlan').disabled=!financeNeedsClearing||clearingIsGrow;
 let tierResult=computeTierPrice(u),addUsers=tierResult.total;
 q('userTierControls').classList.toggle('hidden',!tierResult.active);
@@ -1160,7 +1160,7 @@ q('copyHubspot').addEventListener('click',async()=>{
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
 </script>
 <div id="proposalModal" class="p-modal" hidden aria-hidden="true">
-  <div class="p-toolbar"><strong>תצוגה מקדימה — הצעת מחיר 5.17</strong><span>עריכה מלאה של פריטים, סכומים וטבלאות · יש לאמת סיכומים לאחר עריכה ידנית</span><button type="button" id="toggleProposalEdit" aria-pressed="false">עריכת תוכן ההצעה</button><button type="button" id="closeProposal">סגירה</button><button type="button" id="printProposal">שמירת PDF</button></div>
+  <div class="p-toolbar"><strong>תצוגה מקדימה — הצעת מחיר 5.19</strong><span>עריכה מלאה של פריטים, סכומים וטבלאות · יש לאמת סיכומים לאחר עריכה ידנית</span><button type="button" id="toggleProposalEdit" aria-pressed="false">עריכת תוכן ההצעה</button><button type="button" id="closeProposal">סגירה</button><button type="button" id="printProposal">שמירת PDF</button></div>
   <p id="proposalEditNote" class="p-editor-notice" hidden>מצב עריכה מלאה: לחץ על כל כותרת, פסקה, תא טבלה, שורת עלות או סכום כדי לערוך. ניתן להוסיף שורות, פסקאות וסעיפים, וגם להסיר פריטים. עריכת סכום ידנית במסמך אינה מעדכנת את נוסחאות המחשבון או את סכומי הסיכום האחרים — יש לתאם ביניהם ידנית לפני שליחה. עריכות נשמרות בארכיון וייכללו ב־PDF וב־Word. ניתן לבחור פסקה או תא בטבלה ולשנות את גודל הטקסט, או לסמן החלה על שורת טבלה שלמה.</p>
   <div id="v54EditorTools" class="v54-editor-tools" hidden role="toolbar" aria-label="כלי עריכת הצעת מחיר">
     <span id="v54SelectionHint">בחר פריט במסמך כדי לערוך או להוסיף לידו</span>
@@ -1201,7 +1201,7 @@ function chosenModules(){return mods.filter(includedModule);}
 function optionalModules(){return mods.filter(optionalModule);}
 function priceOf(m){const qtyN=qty(m);return m.priceFn?m.priceFn(qtyN):m.type==='select'?qtyN:m.price||0;}
 const CORE_FEATURES=[{"title": "תיק מטופל ותיעוד רפואי", "desc": "ניהול כרטיס מטופל מרכזי הכולל ריכוז מידע רפואי, היסטוריית טיפולים, תיעוד מפגשים, מסמכים ותמונות. מאפשר לצוות לקבל תמונה מלאה על המטופל ולנהל את כלל המידע בצורה מסודרת ונגישה במקום אחד."}, {"title": "טפסים ושאלונים דיגיטליים", "desc": "יצירה וניהול של טפסים ושאלונים מותאמים אישית לשליחה למטופלים, איסוף מידע מראש ותיעוד תשובות כחלק מתהליך הטיפול."}, {"title": "יומן וניהול תורים", "desc": "ניהול יומני רופאים ומטפלים, קביעת תורים, זמינות, תזכורות ואישורי הגעה אוטומטיים. כולל סנכרון חד־כיווני ל-Google Calendar בהתאם להגדרות המערכת."}, {"title": "סוגי שירות וטיפולים", "desc": "ניהול סוגי טיפולים, שירותים ומחירים שונים, כולל התאמת מחיר לפי טיפול, ניהול סדרות טיפולים, כרטיסיות ויתרות."}, {"title": "ניהול יתרות ותשלומים", "desc": "מעקב אחר יתרות לקוחות, תשלומים, סדרות טיפולים וכרטיסיות מתוך כרטיס המטופל, ניהול הפגישה, דוחות."}, {"title": "ניהול צוות והרשאות", "desc": "ניהול עובדים, רופאים ומטפלים, הגדרת הרשאות לפי תפקיד ומעקב אחר פעילות הצוות. כולל אפשרות מעקב אחר תשלומים המגיעים לאנשי הצוות בהתאם לפעילות שבוצעה."}, {"title": "ניהול ובקרה", "desc": "דוחות ניהוליים וכלי בקרה המספקים תמונת מצב על פעילות המרכז, טיפולים, תורים, צוות ונתונים עסקיים לצורך קבלת החלטות."}];
-const FEATURE_COPY={"finance": {"title": "הנהלת חשבונות והפקת מסמכים", "desc": "הפקת מסמכים חשבונאיים ישירות מתוך המערכת, כולל חשבוניות ומסמכים נלווים בהתאם להגדרות. המודול אינו כולל שירותי סליקה, עמלות סליקה או עלויות של ספק סליקה חיצוני."}, "crm": {"title": "CRM וניהול מתעניינים", "desc": "ניהול מלא של מסע הלקוח משלב ההתעניינות ועד להפיכתו למטופל פעיל. כולל קליטת לידים ממקורות שונים, ניהול מתעניינים, מעקב אחר מקורות וקמפיינים, סטטוסים, משימות ותהליכי עבודה לצוות."}, "automations": {"title": "אוטומציות לפי טריגרים", "desc": "יצירת תהליכים אוטומטיים בהתאם לאירועים במערכת כגון הצטרפות לקוח, קביעת תור, ביטול, חוסר הגעה או פעולות נוספות. מאפשר לחסוך זמן, לשפר שירות ולייצר תהליכי עבודה אחידים."}, "waOfficial": {"title": "WhatsApp", "desc": "חיבור WhatsApp לצורך תקשורת מול לקוחות ושליחת הודעות. כולל אפשרות לחיבור WhatsApp לא רשמי או WhatsApp רשמי בהתאם לצורך."}, "waUnofficial": {"title": "WhatsApp", "desc": "חיבור WhatsApp לצורך תקשורת מול לקוחות ושליחת הודעות. כולל אפשרות לחיבור WhatsApp לא רשמי או WhatsApp רשמי בהתאם לצורך."}, "online": {"title": "זימון תורים אונליין", "desc": "מתן אפשרות למטופלים לקבוע תורים באופן עצמאי בהתאם לשירותים, מטפלים וזמינות שהוגדרו במערכת. מאפשר להגדיל זמינות ולצמצם עומס תפעולי על צוות הקבלה."}, "rooms": {"title": "ניהול חדרים", "desc": "ניהול משאבים פיזיים בעסק כגון חדרי טיפול וחללים שונים, כולל שיוך ליומנים ומניעת התנגשויות בתכנון הפעילות."}, "store": {"title": "ניהול מוצרים וחנות באתר / אפליקציה", "desc": "ניהול מוצרים למכירה דרך האתר או האפליקציה, כולל הצגת מוצרים ומעקב אחר פעילות המכירה."}, "inventory": {"title": "ניהול מלאי", "desc": "ניהול מוצרי העסק והמלאי הקיים, כולל מעקב אחר תנועות מלאי, הפחתה אוטומטית בעת מכירה והתראות בהתאם לצורך."}, "expensesMail": {"title": "ניהול הוצאות חכם", "desc": "קליטת הוצאות העסק באמצעות WhatsApp או Gmail, שיוך לקטגוריות וספקים, ניהול תקופות והפקת מידע לצורך בקרה והעברה להנהלת חשבונות."}, "expensesWA": {"title": "ניהול הוצאות חכם", "desc": "קליטת הוצאות העסק באמצעות WhatsApp או Gmail, שיוך לקטגוריות וספקים, ניהול תקופות והפקת מידע לצורך בקרה והעברה להנהלת חשבונות."}, "payroll": {"title": "ניהול שכר מתקדם", "desc": "מערכת לניהול וחישוב שכר אנשי צוות בהתאם לפעילות שבוצעה בפועל. כולל הגדרת חוקי שכר, תוספות, בונוסים ומעקב אחר נתונים לצורך תהליך התשלום. * שליחת דוח שכר לאישור לעובד + איסוף חשבונית\\קבלה -> הינה בתוספת לפי שימוש בסך 6 ₪ לעובד בחודש, בהתאם לכמות אישורי השכר שנשלחו בפועל בכל חודש."}, "api": {"title": "API", "desc": "ממשק לחיבור מערכות ושירותים חיצוניים ל-Arbox לצורך קריאה וכתיבה של מידע, לרבות מערכות צד ג׳, בוטים ותהליכים אוטומטיים."}, "courses": {"title": "ניהול קורסים וסדנאות", "desc": "ניהול פעילויות מסוג קורסים וסדנאות הכוללות מספר מפגשים, הרשמות תשלומים ומעקב אחר משתתפים."}, "groupsessions": {"title": "ניהול קבוצות", "desc": "ניהול קבוצות ופעילויות במערכת, כולל הקמת קבוצות, שיוך משתתפים, ניהול הרשמות ולוחות זמנים ומעקב אחר הפעילות. מאפשר לצוות לנהל את הפעילות הקבוצתית באופן מסודר ולקבל תמונת מצב על הקבוצות והמשתתפים."}, "tasks": {"title": "ניהול משימות", "desc": "יצירה, הקצאה ומעקב אחר משימות לצוות, כולל שיוך משימות ללקוחות או לאנשי צוות וניהול תהליך ביצוע מסודר."}, "subs": {"title": "ניהול מנויים בהוראת קבע", "desc": "ניהול מנויים ותשלומים חוזרים באמצעות הוראות קבע בהתאם לצורת הפעילות העסקית."}, "funders": {"title": "ניהול גורמים מממנים והתחייבויות", "desc": "ניהול גורמים מממנים, התחייבויות וזכאויות מטופלים כחלק מתהליך העבודה של המרכז. יהיה בהמשך"}, "ai": {"title": "רכיב AI לתמלול וסיכום מפגשים", "desc": "יכולת לבצע תמלול פגישה באמצעות האזנה למתרחש במהלך הטיפול ושמירת תמלול מלא או מסוכם בהתאם לתבנית שהוגדרה מראש. יהיה בהמשך"}, "waitlist": {"title": "רשימת המתנה", "desc": "מתן אפשרות למטופלים להצטרף לרשימת המתנה דרך אתר זימון התורים לפי סוג שירות, תאריך, שעות ואיש צוות מועדף. כאשר מתפנה תור מתאים, המערכת מציעה אותו אוטומטית למטופל הבא בתור ומאפשרת לו לאשר את התור מתוך קישור ייעודי."}, "inbox": {"title": "Arbox Inbox", "desc": "תיבת תקשורת מרכזית לריכוז ההתכתבויות עם לקוחות ומתעניינים ממספר ערוצים במקום אחד, כולל WhatsApp, Instagram ו-Facebook, עם זיהוי וקישור אוטומטי של הפונה לכרטיס הלקוח במערכת."}, "formsDoc": {"title": "טפסי תיעוד מפגש", "desc": "יצירה וניהול של טפסים מותאמים לתיעוד מפגשי טיפול כחלק מהמידע הרפואי בכרטיס המטופל."}, "fundAuto": {"title": "אוטומציות לניהול התחייבויות", "desc": "תהליכי עבודה אוטומטיים הקשורים לניהול התחייבויות, בכפוף לזמינות מודול הגורמים המממנים ולאפיון שנבחר."}, "custom": {"title": "הרחבת שדות מותאמים אישית", "desc": "הוספת שדות מותאמים למבנה המידע ולתהליכי העבודה של המרכז, לפי היקף השירות שנבחר במחשבון."}, "voice": {"title": "ממשק Voice Center", "desc": "ממשק Voice Center בהתאם להיקף השירות שנבחר במחשבון ולתכולת ההטמעה שתואמה."}, "storage": {"title": "הרחבת נפח אחסון", "desc": "הרחבת נפח האחסון לשמירת מסמכים וקבצים בהתאם למספר הג׳יגה־בייט שהוזמן."}};
+const FEATURE_COPY={"finance": {"title": "הנהלת חשבונות והפקת מסמכים", "desc": "הפקת מסמכים חשבונאיים ישירות מתוך המערכת, כולל חשבוניות ומסמכים נלווים בהתאם להגדרות. המודול אינו כולל שירותי סליקה, עמלות סליקה או עלויות של ספק סליקה חיצוני."}, "crm": {"title": "CRM וניהול מתעניינים", "desc": "ניהול מלא של מסע הלקוח משלב ההתעניינות ועד להפיכתו למטופל פעיל. כולל קליטת לידים ממקורות שונים, ניהול מתעניינים, מעקב אחר מקורות וקמפיינים, סטטוסים, משימות ותהליכי עבודה לצוות."}, "automations": {"title": "אוטומציות לפי טריגרים", "desc": "יצירת תהליכים אוטומטיים בהתאם לאירועים במערכת כגון הצטרפות לקוח, קביעת תור, ביטול, חוסר הגעה או פעולות נוספות. מאפשר לחסוך זמן, לשפר שירות ולייצר תהליכי עבודה אחידים."}, "waOfficial": {"title": "WhatsApp", "desc": "חיבור WhatsApp לצורך תקשורת מול לקוחות ושליחת הודעות. כולל אפשרות לחיבור WhatsApp לא רשמי או WhatsApp רשמי בהתאם לצורך."}, "waUnofficial": {"title": "WhatsApp", "desc": "חיבור WhatsApp לצורך תקשורת מול לקוחות ושליחת הודעות. כולל אפשרות לחיבור WhatsApp לא רשמי או WhatsApp רשמי בהתאם לצורך."}, "online": {"title": "זימון תורים אונליין", "desc": "מתן אפשרות למטופלים לקבוע תורים באופן עצמאי בהתאם לשירותים, מטפלים וזמינות שהוגדרו במערכת. מאפשר להגדיל זמינות ולצמצם עומס תפעולי על צוות הקבלה."}, "rooms": {"title": "ניהול חדרים", "desc": "ניהול משאבים פיזיים בעסק כגון חדרי טיפול וחללים שונים, כולל שיוך ליומנים ומניעת התנגשויות בתכנון הפעילות."}, "store": {"title": "ניהול מוצרים וחנות באתר / אפליקציה", "desc": "ניהול מוצרים למכירה דרך האתר או האפליקציה, כולל הצגת מוצרים ומעקב אחר פעילות המכירה."}, "inventory": {"title": "ניהול מלאי", "desc": "ניהול מוצרי העסק והמלאי הקיים, כולל מעקב אחר תנועות מלאי, הפחתה אוטומטית בעת מכירה והתראות בהתאם לצורך."}, "expensesMail": {"title": "ניהול הוצאות חכם", "desc": "קליטת הוצאות העסק באמצעות WhatsApp או Gmail, שיוך לקטגוריות וספקים, ניהול תקופות והפקת מידע לצורך בקרה והעברה להנהלת חשבונות."}, "expensesWA": {"title": "ניהול הוצאות חכם", "desc": "קליטת הוצאות העסק באמצעות WhatsApp או Gmail, שיוך לקטגוריות וספקים, ניהול תקופות והפקת מידע לצורך בקרה והעברה להנהלת חשבונות."}, "payroll": {"title": "ניהול שכר מתקדם", "desc": "מערכת לניהול וחישוב שכר אנשי צוות בהתאם לפעילות שבוצעה בפועל. כולל הגדרת חוקי שכר, תוספות, בונוסים ומעקב אחר נתונים לצורך תהליך התשלום. * שליחת דוח שכר לאישור לעובד + איסוף חשבונית\\קבלה -> הינה בתוספת לפי שימוש בסך 6 ₪ לעובד בחודש, בהתאם לכמות אישורי השכר שנשלחו בפועל בכל חודש."}, "api": {"title": "API", "desc": "ממשק לחיבור מערכות ושירותים חיצוניים ל-Arbox לצורך קריאה וכתיבה של מידע, לרבות מערכות צד ג׳, בוטים ותהליכים אוטומטיים."}, "courses": {"title": "ניהול קורסים וסדנאות", "desc": "ניהול פעילויות מסוג קורסים וסדנאות הכוללות מספר מפגשים, הרשמות תשלומים ומעקב אחר משתתפים."}, "groupsessions": {"title": "ניהול קבוצות", "desc": "ניהול קבוצות ופעילויות במערכת, כולל הקמת קבוצות, שיוך משתתפים, ניהול הרשמות ולוחות זמנים ומעקב אחר הפעילות. מאפשר לצוות לנהל את הפעילות הקבוצתית באופן מסודר ולקבל תמונת מצב על הקבוצות והמשתתפים."}, "tasks": {"title": "ניהול משימות", "desc": "יצירה, הקצאה ומעקב אחר משימות לצוות, כולל שיוך משימות ללקוחות או לאנשי צוות וניהול תהליך ביצוע מסודר."}, "subs": {"title": "הוראות קבע", "desc": "קבלת תשלום בהוראות קבע בכרטיס אשראי, ללא תפיסת מסגרת האשראי של הלקוח."}, "funders": {"title": "ניהול גורמים מממנים והתחייבויות", "desc": "ניהול גורמים מממנים, התחייבויות וזכאויות מטופלים כחלק מתהליך העבודה של המרכז. יהיה בהמשך"}, "ai": {"title": "רכיב AI לתמלול וסיכום מפגשים", "desc": "יכולת לבצע תמלול פגישה באמצעות האזנה למתרחש במהלך הטיפול ושמירת תמלול מלא או מסוכם בהתאם לתבנית שהוגדרה מראש. יהיה בהמשך"}, "waitlist": {"title": "רשימת המתנה", "desc": "מתן אפשרות למטופלים להצטרף לרשימת המתנה דרך אתר זימון התורים לפי סוג שירות, תאריך, שעות ואיש צוות מועדף. כאשר מתפנה תור מתאים, המערכת מציעה אותו אוטומטית למטופל הבא בתור ומאפשרת לו לאשר את התור מתוך קישור ייעודי."}, "inbox": {"title": "Arbox Inbox", "desc": "תיבת תקשורת מרכזית לריכוז ההתכתבויות עם לקוחות ומתעניינים ממספר ערוצים במקום אחד, כולל WhatsApp, Instagram ו-Facebook, עם זיהוי וקישור אוטומטי של הפונה לכרטיס הלקוח במערכת."}, "formsDoc": {"title": "טפסי תיעוד מפגש", "desc": "יצירה וניהול של טפסים מותאמים לתיעוד מפגשי טיפול כחלק מהמידע הרפואי בכרטיס המטופל."}, "fundAuto": {"title": "אוטומציות לניהול התחייבויות", "desc": "תהליכי עבודה אוטומטיים הקשורים לניהול התחייבויות, בכפוף לזמינות מודול הגורמים המממנים ולאפיון שנבחר."}, "custom": {"title": "הרחבת שדות מותאמים אישית", "desc": "הוספת שדות מותאמים למבנה המידע ולתהליכי העבודה של המרכז, לפי היקף השירות שנבחר במחשבון."}, "voice": {"title": "ממשק Voice Center", "desc": "ממשק Voice Center בהתאם להיקף השירות שנבחר במחשבון ולתכולת ההטמעה שתואמה."}, "storage": {"title": "הרחבת נפח אחסון", "desc": "הרחבת נפח האחסון לשמירת מסמכים וקבצים בהתאם למספר הג׳יגה־בייט שהוזמן."}};
 
 function featureRow(label, description, note=''){
  return `<tr class="p-module-row"><td class="p-module-name"><strong>${esc(label)}</strong>${note?`<div class="p-module-note">${esc(note)}</div>`:''}</td><td>${esc(description)}</td></tr>`;
@@ -1534,6 +1534,7 @@ function initProposalEdits(model){
  updateProposalAmounts();
 }
 function createProposal(){
+ window.arboxHistoryPrepareRerender?.(); // v5.18: keep hand-edited proposal before rebuild
  calc();
  const issues=validateProposal();
  if(issues.length){alert('לא ניתן להפיק את ההצעה לפני השלמת הנתונים:\n• '+issues.join('\n• '));return;}
@@ -2089,6 +2090,17 @@ $('printProposal').addEventListener('click',()=>{
     return { formSignature:renderedSignature, inputs, textEdits: {...textEdits}, v54:window.arboxProposalV54?.capture()||null };
   }
   function restoreQuote(snapshot) {
+    // v5.18: the former opt-in Grow Bit checkbox is now a constant tariff.
+    // Its previous value must not invalidate an otherwise identical manual draft.
+    if(snapshot?.formSignature && snapshot.formSignature !== renderedSignature){
+      try{
+        const prev=JSON.parse(snapshot.formSignature), now=JSON.parse(renderedSignature);
+        delete prev.fields?.financeGrowBit;
+        delete now.fields?.financeGrowBit;
+        const sorted=x=>Array.isArray(x)?x.map(sorted):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
+        if(JSON.stringify(sorted(prev))===JSON.stringify(sorted(now))) snapshot={...snapshot,formSignature:renderedSignature};
+      }catch(_){/* older saved entries are still handled below */}
+    }
     // Preserve manually edited text/hours in quotes saved before annual billing existed.
     if(snapshot && snapshot.formSignature !== renderedSignature && !$('billingAnnual').checked){
       try {
@@ -2133,8 +2145,16 @@ $('printProposal').addEventListener('click',()=>{
       }catch(_){/* retain conservative signature check */}
     }
     if (!snapshot || snapshot.formSignature !== renderedSignature) {
-      if (snapshot?.textEdits && Object.keys(snapshot.textEdits).length)
-        status('בחירות המחשבון נטענו. מאחר שהרכב ההצעה השתנה, עריכות הטקסט הקודמות לא הוחלו על מסמך חדש.', '');
+      // The commercial calculation has changed. Restore ONLY manually edited
+      // text whose original generated source is exactly identifiable, not
+      // price fields or changed package components. Never silently overwrite
+      // a newly calculated figure with an old one.
+      const result=snapshot?.v54 ? window.arboxProposalV54?.restoreStable?.(snapshot.v54) : null;
+      if(result?.restored){
+        status(`שוחזרו ${result.restored} שינויים במלל ההצעה. ${result.skipped ? `${result.skipped} עריכות לא שוחזרו כי תכולת ההצעה השתנתה — מומלץ לבדוק אותן מול ההצעה הקודמת.` : 'יש לבדוק מחדש סכומים לאחר שינוי בחבילת הלקוח.'}`, 'ok');
+      }else if(snapshot?.v54?.changed && Object.keys(snapshot.v54.changed).length){
+        status('תכולת ההצעה השתנתה, ולכן עריכות קודמות נשמרו בארכיון אך לא הוחלו על שדות שאינם תואמים. ניתן לחזור לתצורה הקודמת כדי לשחזר אותן.', '');
+      }
       return;
     }
     for (const [id,value] of Object.entries(snapshot.inputs||{})) {
@@ -2179,8 +2199,10 @@ $('printProposal').addEventListener('click',()=>{
       hasProposal:!!sheet.children.length || !!existing?.hasProposal,
       duplicateOf:existing?.duplicateOf || null
     };
-    // Never store old proposal edits against the wrong calculator inputs.
-    if(record.quote?.formSignature !== signature(form)) record.quote=null;
+    // Preserve a proposal's manual-edit snapshot even when calculator inputs
+    // are changed. Restore safely on the next generation; never apply stale
+    // prices or hours to a different calculator configuration.
+    // v5.18 intentionally keeps the previous snapshot instead of erasing it.
     records=[record,...records.filter(r=>r.id!==currentId)];
     const saved=persistQuote(record);
     drawList();
@@ -2192,6 +2214,16 @@ $('printProposal').addEventListener('click',()=>{
     clearTimeout(saveTimer);
     saveTimer=setTimeout(()=>upsert({silent:true}),850);
   }
+  function prepareRerender() {
+    if(restoring || !renderedSignature || !sheet.children.length)return;
+    clearTimeout(saveTimer);
+    const live=captureQuote();
+    if(live){
+      pendingRestore=live;
+      if(currentId)upsert({silent:true});
+    }else if(activeRecord()?.quote)pendingRestore=activeRecord().quote;
+  }
+  window.arboxHistoryPrepareRerender=prepareRerender;
   function clearPreview() {
     if (!modal.hidden) {
       $('closeProposal')?.click();
@@ -2206,6 +2238,7 @@ $('printProposal').addEventListener('click',()=>{
     if (currentId) upsert({silent:true});
     restoring=true;
     currentId=null;
+    pendingRestore=null;
     clearPreview();
     document.querySelectorAll('main input, main select, main textarea').forEach(el=>{
       if (el.closest('#userTierRows')) return;
@@ -2377,6 +2410,8 @@ $('printProposal').addEventListener('click',()=>{
     scheduleSave();
   });
   sheet.addEventListener('change',scheduleSave);
+  sheet.addEventListener('focusout',event=>{if(event.target?.closest?.('[contenteditable]')&&currentId&&!restoring)upsert({silent:true});});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&currentId&&!restoring)upsert({silent:true});});
   $('closeProposal')?.addEventListener('click',()=>{if(!restoring && currentId)upsert({silent:true});});
   $('printProposal')?.addEventListener('click',()=>{if(!restoring && currentId)upsert({silent:true});});
   // Root-child changes happen on each new quote render; nested cost updates are ignored.
@@ -2720,10 +2755,12 @@ $('printProposal').addEventListener('click',()=>{
  const panel=document.getElementById('v54EditorTools');
  const hint=document.getElementById('v54SelectionHint');
  if(!sheet||!panel)return;
- let active=null, editing=false, baseRoot=null, nextId=0, nextSequence=0;
+  let active=null, editing=false, baseRoot=null, nextId=0, nextSequence=0;
+  let originalHtmlByAnchor=new Map();
  const BLOCKS='h1,h2,h3,h4,h5,h6,p,li,td,th,.p-sign > div,.p-one-time-cost > span,.p-one-time-cost > b,.p-doc-head > span,.p-cover-site,.p-footer > span,.p-brief-item,.p-package-label,.p-meta';
  const ANCHORS='section,div,table,tr,td,th,h1,h2,h3,h4,h5,h6,p,li,ul,ol,span,b,strong,small';
  const escapeHtml=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const normalizeOriginalHtml=html=>String(html||'').replace(/\sdata-v54-[\w-]+="[^"]*"/g,'').replace(/\scontenteditable="(?:true|false)"/g,'').replace(/\sspellcheck="true"/g,'');
  const byAnchor=id=>[...sheet.querySelectorAll('[data-v54-anchor]')].find(el=>el.dataset.v54Anchor===id);
  function isEditorNode(el){
    if(el.closest('.p-edit-only,.p-inline-price-edit'))return false;
@@ -2737,11 +2774,13 @@ $('printProposal').addEventListener('click',()=>{
  function prepare(){
    if(!sheet.firstElementChild)return;
    if(baseRoot!==sheet.firstElementChild){
-     baseRoot=sheet.firstElementChild;nextId=0;nextSequence=0;active=null;
+      baseRoot=sheet.firstElementChild;nextId=0;nextSequence=0;active=null;
+      originalHtmlByAnchor=new Map();
      sheet.querySelectorAll(ANCHORS).forEach((el,i)=>{el.dataset.v54Anchor='b'+i;});
    }
-   for(const el of candidates()){
-     el.dataset.v54Editable='1';
+    for(const el of candidates()){
+      if(!originalHtmlByAnchor.has(el.dataset.v54Anchor))originalHtmlByAnchor.set(el.dataset.v54Anchor,el.innerHTML);
+      el.dataset.v54Editable='1';
      el.setAttribute('contenteditable',editing?'true':'false');
      if(editing)el.setAttribute('spellcheck','true');
    }
@@ -2812,7 +2851,24 @@ $('printProposal').addEventListener('click',()=>{
      const pt=Number(el.dataset.v55FontSize);
      if(Number.isFinite(pt)&&pt>=9&&pt<=32)fontSizes[el.dataset.v54Anchor]=pt;
    });
-   return {version:54,changed,added,deleted,fontSizes};
+    // Keep the originally generated markup alongside edited text so a future
+    // refresh with a different calculator signature can safely match stable
+    // paragraphs without applying edits to unrelated table cells.
+    const stableChanged=Object.entries(changed).map(([anchor,edited])=>{
+      const node=byAnchor(anchor);
+      return {anchor,tag:node?.tagName||'',original:normalizeOriginalHtml(originalHtmlByAnchor.get(anchor)||''),edited};
+    }).filter(item=>item.tag&&item.original);
+    const stableAdded=added.map(item=>{
+      const anchor=byAnchor(item.after);
+      return {...item,afterTag:anchor?.tagName||'',
+        afterOriginal:normalizeOriginalHtml(originalHtmlByAnchor.get(item.after)||''),
+        afterText:(anchor?.textContent||'').replace(/\s+/g,' ').trim().slice(0,350)};
+    });
+    const stableDeleted=deleted.map(anchor=>{
+      const node=byAnchor(anchor);
+      return {anchor,tag:node?.tagName||'',original:normalizeOriginalHtml(originalHtmlByAnchor.get(anchor)||'')};
+    }).filter(item=>item.tag&&item.original);
+    return {version:54,changed,added,deleted,fontSizes,stableChanged,stableAdded,stableDeleted};
  }
  function restore(snapshot){
    if(!snapshot||snapshot.version!==54)return;
@@ -2849,7 +2905,58 @@ $('printProposal').addEventListener('click',()=>{
    prepare();
    setEditing(false);
  }
- function editingTarget(el){return el?.closest?.('[data-v54-editable="1"]');}
+  function restoreStable(snapshot){
+    if(!snapshot||snapshot.version!==54)return {restored:0,skipped:0};
+    prepare();
+    const changes=Array.isArray(snapshot.stableChanged)?snapshot.stableChanged:[];
+    let restored=0,skipped=0;
+    const used=new Set();
+    for(const item of changes){
+      const matches=candidates().filter(el=>el.tagName===item.tag &&
+        normalizeOriginalHtml(originalHtmlByAnchor.get(el.dataset.v54Anchor))===normalizeOriginalHtml(item.original) && !used.has(el));
+      let target=null;
+      const anchored=byAnchor(item.anchor);
+      if(anchored&&matches.includes(anchored))target=anchored;
+      else if(matches.length===1)target=matches[0];
+      if(!target){skipped++;continue;}
+      target.innerHTML=htmlClean(item.edited);
+      target.dataset.v54Changed='1';
+      used.add(target);restored++;
+    }
+    // Recover user-added clauses and rows if their original insertion anchor
+    // still exists after the calculator inputs changed.
+    const findAnchor=item=>{
+      let current=byAnchor(item.after||item.anchor);
+      const valid=el=>{
+        if(!el||el.tagName!==(item.afterTag||item.tag))return false;
+        if(el.matches('[data-v54-added]'))return true;
+        if(item.afterOriginal||item.original)return normalizeOriginalHtml(originalHtmlByAnchor.get(el.dataset.v54Anchor))===(item.afterOriginal||item.original);
+        return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,350)===(item.afterText||'');
+      };
+      if(valid(current))return current;
+      const pool=[...sheet.querySelectorAll(ANCHORS)].filter(valid);
+      return pool.length===1?pool[0]:null;
+    };
+    for(const item of (Array.isArray(snapshot.stableAdded)?snapshot.stableAdded:[])){
+      const anchor=findAnchor(item),node=safeAddedNode(item.html);
+      if(!anchor||!node||!anchor.parentElement){skipped++;continue;}
+      if(node.tagName==='TR'&&anchor.tagName!=='TR'){skipped++;continue;}
+      if(node.tagName==='LI'&&anchor.tagName!=='LI'){skipped++;continue;}
+      anchor.insertAdjacentElement(item.place==='before'?'beforebegin':'afterend',node);
+      nextSequence=Math.max(nextSequence,Number(node.dataset.v54Seq)||0);
+      const id=String(node.dataset.v54Anchor||'');
+      if(/^a\d+$/.test(id))nextId=Math.max(nextId,Number(id.slice(1))||0);
+      restored++;
+    }
+    for(const item of (Array.isArray(snapshot.stableDeleted)?snapshot.stableDeleted:[])){
+      const node=findAnchor(item);
+      if(!node){skipped++;continue;}
+      node.dataset.v54Deleted='1';restored++;
+    }
+    prepare();
+    return {restored,skipped};
+  }
+  function editingTarget(el){return el?.closest?.('[data-v54-editable="1"]');}
  sheet.addEventListener('focusin',e=>{
    if(!editing)return;
    const node=editingTarget(e.target);
@@ -2975,7 +3082,7 @@ $('printProposal').addEventListener('click',()=>{
    // Existing history listens to inputs within the sheet. Trigger a lightweight save signal.
    sheet.dispatchEvent(new Event('change',{bubbles:true}));
  });
- window.arboxProposalV54={setEditing,capture,restore,isManual};
+  window.arboxProposalV54={setEditing,capture,restore,restoreStable,isManual};
 })();
 </script>
 
