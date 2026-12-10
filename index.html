@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arbox Clinics | מחשבון הצעת מחיר v5.21</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arbox Clinics | מחשבון הצעת מחיר v5.22</title>
 <style>
 :root{--navy:#00173f;--blue:#5c7df2;--sky:#f1f5ff;--mint:#bdf5ca;--aqua:#9ed9d7;--green:#5ebf9b;--border:#dce5f1;--muted:#66758a;--bg:#f5f8fc;--warn:#fff8e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Hebrew",sans-serif;color:#152238}.wrap{max-width:1450px;margin:auto;padding:26px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#00173f 0%,#102d65 58%,#5c7df2 100%);color:#fff;border-radius:22px;padding:27px 30px;margin-bottom:20px;box-shadow:0 14px 35px #00173f24;min-height:112px}.hero:after{content:"";position:absolute;inset:auto -60px -100px auto;width:290px;height:210px;background:radial-gradient(circle at 30% 35%,#bdf5ca 0,#9ed9d7 34%,#5c7df2 72%,transparent 73%);opacity:.22;border-radius:50%}.hero-copy{padding-left:230px;position:relative;z-index:2}.brand-logo{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:185px;max-height:78px;object-fit:contain;background:#fff;border-radius:14px;padding:9px 12px;box-shadow:0 6px 18px #00173f24;z-index:3}.hero h1{margin:0 0 7px;font-size:29px}.hero p{margin:0;opacity:.82}.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px}.panel,.summary{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:0 5px 18px #183b6420}.panel{padding:22px;margin-bottom:18px}.summary{padding:20px;position:sticky;top:18px;height:max-content}.section-title{font-size:20px;font-weight:800;color:var(--navy);margin:0 0 16px;border-bottom:1px solid var(--border);padding-bottom:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#41536b}.field input,.field select{width:100%;border:1px solid #ccd8e6;border-radius:10px;padding:11px;background:#fff;font-size:14px}.mods{display:flex;flex-direction:column;gap:10px}.mod-row{display:grid;grid-template-columns:1fr;gap:10px}.mod-row.pair{grid-template-columns:repeat(2,1fr)}.mod{border:1px solid var(--border);border-radius:13px;padding:13px;background:#fbfdff}.mod-head{display:flex;align-items:center;gap:8px;font-weight:700}.mod input[type=checkbox]{width:17px;height:17px}.sub{margin-top:10px}.sub input,.sub select{width:100%;padding:8px;border:1px solid #d3deea;border-radius:8px}.hint{font-size:12px;color:var(--muted);margin-top:5px}.price{font-size:12px;color:var(--blue);font-weight:700;margin-top:5px}.kpi{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}.kpi .label{font-size:12px;color:var(--muted)}.kpi .val{font-size:25px;font-weight:800;color:var(--navy);margin-top:3px}.kpi.primary{background:linear-gradient(135deg,#f1f5ff,#edf8ff);border-color:#c8d5fb}.kpi.one{background:linear-gradient(135deg,#f1fff5,#effcfb);border-color:#c8eed5}.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #e4ebf3;font-size:14px}.line:last-child{border:0}.tag{display:inline-block;background:#eef2ff;color:#3f5fc5;border-radius:99px;padding:4px 8px;font-size:11px}.warn{background:var(--warn);border:1px solid #f0d68d;padding:11px;border-radius:10px;font-size:13px;margin-top:10px}.hidden{display:none!important}.output{background:#f8fbff;border:1px solid #dce8f7;border-radius:12px;padding:13px;white-space:pre-line;line-height:1.65;font-size:13px}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.btn.copy{background:linear-gradient(90deg,var(--navy),#294b9b);color:#fff;width:100%;margin-top:10px}.small{font-size:12px;color:var(--muted)}@media(max-width:1050px){.layout{grid-template-columns:1fr}.summary{position:static}.grid{grid-template-columns:1fr 1fr}}@media(max-width:650px){.wrap{padding:10px}.grid,.mod-row.pair{grid-template-columns:1fr}.hero{border-radius:14px;padding:22px 18px}.brand-logo{position:static;transform:none;width:145px;margin-bottom:14px}.hero-copy{padding-left:0}}
 
@@ -222,6 +222,17 @@
 </style>
 <style>
 /* v3.1 — tiered user price controls */
+/* v5.24 — optional flat custom price alongside unchanged tiered pricing */
+.user-custom-price-panel{margin:14px auto 0 0;width:min(360px,100%);max-width:100%;border:1px solid #bfd2ed;background:#f8fbff;border-radius:12px;padding:12px 14px;box-sizing:border-box;text-align:right}
+.user-custom-price-panel.hidden{display:none!important}
+.user-custom-mode{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#1d4775;cursor:pointer}
+.user-custom-price-controls{margin-top:9px}
+.user-custom-price-controls>label{display:block;color:#2f4b72;font-size:12px;font-weight:700;margin-bottom:5px}
+.user-custom-price-controls>input{width:100%;box-sizing:border-box;border:1px solid #a9c0e2;border-radius:8px;padding:9px;font-size:16px;direction:ltr;text-align:center;background:white;color:#18395b}
+.user-custom-price-controls>small{display:block;margin-top:5px;color:#64758c;line-height:1.5;font-size:11px}
+.user-custom-preview{font-size:12px;font-weight:700;color:#244e83;margin-top:7px}
+.user-custom-price-panel.is-active{border-color:#658bce;background:#f1f6ff}
+
 #userTiersPanel .tier-head,#userTierRows .tier-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1fr) auto;align-items:end;gap:10px;margin-top:10px}
 #userTiersPanel .tier-head{font-size:12px;font-weight:700;color:#536889}
 #userTierRows label{font-size:12px;font-weight:700;color:#29466f}
@@ -642,7 +653,7 @@
 .p-sheet .p-optional-price small{display:block;font-size:10.5px;color:#286458;margin-top:3px}
 @media(max-width:640px){.mod .module-scope{gap:9px}.mod .module-scope .module-inline-price{margin-inline-start:0;width:100%;justify-content:flex-start}}
 @media print{.p-sheet .p-module-discounts{break-inside:avoid!important;padding:8pt!important;margin:8pt 0!important}.p-sheet .p-module-discount-table{font-size:8.7pt!important}.p-sheet .p-module-discount-table td,.p-sheet .p-module-discount-table th{padding:4pt 5pt!important}}
-/* Arbox Clinics v5.21 — prescriptions pricing, individual agreed physician rate and launch offer */
+/* Arbox Clinics v5.23 — prescriptions pricing, regular checkbox removal, and archive compatibility */
 .rx-rule-box{padding:12px 13px;margin-top:10px;border-radius:10px;border:1px solid #d3e3f6;background:#f5f9ff;line-height:1.65}
 .rx-rule-box .rx-settings{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:8px 0}
 .rx-rule-box .rx-settings label{font-size:12px;font-weight:700;color:#28456c}
@@ -692,7 +703,16 @@
 <div class="panel"><h2 class="section-title">4. הדרכה והכשרת צוות</h2>
 <div class="warn" style="margin-top:0;margin-bottom:14px"><b>חובה למלא את פרטי הצוות.</b> הנתונים בסעיף זה משמשים לחישוב שעות ועלות ההדרכה.</div>
 <div class="grid" style="margin-bottom:14px"><div class="field"><label>כמות משתמשים כוללת <span style="color:#c33">*</span></label><input id="users" type="number" min="1" value="1"><div class="hint">כולל המשתמש הראשי. הכמות משמשת גם לחישוב עלות המשתמשים הנוספים.</div></div></div>
-<div id="teamSmall" class="warn">ל־1–2 משתמשים שעות הבסיס קבועות (1 או 1.5 שעות), ללא תלות בחלוקת התפקידים. מ־3 משתמשים ההדרכה מחושבת לפי הרכב הצוות וקבוצות העבודה. תוספות מודולים וסניפים מחושבות בכל מקרה.</div><div id="teamFields" class="grid"><div class="field"><label>מנהלים / אנשי מנהלה</label><input id="managers" type="number" min="0" value="0"></div><div class="field"><label>מזכירות / קבלה</label><input id="secretaries" type="number" min="0" value="0"></div><div class="field"><label>מטפלים / רופאים</label><input id="therapists" type="number" min="0" value="0"></div><div class="field"><label>קבוצות צוות עם תהליך עבודה שונה</label><select id="groups"><option value="1">קבוצה אחת</option><option value="2">2 קבוצות</option><option value="3">3 קבוצות ומעלה</option></select></div></div><div id="userMismatch" class="warn hidden"></div></div>
+<div id="teamSmall" class="warn">ל־1–2 משתמשים שעות הבסיס קבועות (1 או 1.5 שעות), ללא תלות בחלוקת התפקידים. מ־3 משתמשים ההדרכה מחושבת לפי הרכב הצוות וקבוצות העבודה. תוספות מודולים וסניפים מחושבות בכל מקרה.</div><div id="teamFields" class="grid"><div class="field"><label>מנהלים / אנשי מנהלה</label><input id="managers" type="number" min="0" value="0"></div><div class="field"><label>מזכירות / קבלה</label><input id="secretaries" type="number" min="0" value="0"></div><div class="field"><label>מטפלים / רופאים</label><input id="therapists" type="number" min="0" value="0"></div><div class="field"><label>קבוצות צוות עם תהליך עבודה שונה</label><select id="groups"><option value="1">קבוצה אחת</option><option value="2">2 קבוצות</option><option value="3">3 קבוצות ומעלה</option></select></div></div><div id="userMismatch" class="warn hidden"></div>
+<div id="userCustomPricePanel" class="user-custom-price-panel hidden">
+  <label class="user-custom-mode"><input type="checkbox" id="userCustomMode"> מחיר אחיד מותאם למשתמש נוסף (ללא מדרגות)</label>
+  <div class="user-custom-price-controls">
+    <label for="userCustomRate">מחיר חודשי למשתמש נוסף (₪)</label>
+    <input type="number" id="userCustomRate" value="59" min="0" max="1000000" step="1" inputmode="decimal" aria-describedby="userCustomHelp">
+    <small id="userCustomHelp">עריכת המחיר תפעיל תמחור אחיד. אפשר לבחור במקום זאת בתמחור המדורג למטה.</small>
+    <div id="userCustomPreview" class="user-custom-preview" aria-live="polite"></div>
+  </div>
+</div></div>
 <div class="panel" id="userTiersPanel" style="border:1px solid #c7d6ed;background:#f8fbff">
  <h2 class="section-title">תמחור מדורג למשתמשים נוספים (אופציונלי)</h2>
  <label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" id="useTieredUsers"> הפעל מחיר מדורג לפי מספר משתמשים</label>
@@ -885,7 +905,7 @@ function clearingTermsForQuote(){
  </section>`;
 }
 
-// v5.21: prescription rates are commercial floors, NOT auto-discounts.
+// v5.22: prescription rates are commercial floors, NOT auto-discounts.
 const RX_LAUNCH_CUTOFF='2027-02-28';
 function rxTodayIsrael(){const dateParts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(dateParts.map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;}
 function rxMinimumRate(n){return n>=20?79:n>=10?89:n>=5?99:110;}
@@ -996,7 +1016,7 @@ function addTierRow(maxValue,rateValue){
  tierRowsContainer.appendChild(div);
 }
 function getTierDefinition(){
- if(!q('useTieredUsers').checked)return {active:false,tiers:[],errors:[]};
+ if(q('userCustomMode').checked||!q('useTieredUsers').checked)return {active:false,tiers:[],errors:[]};
  const errors=[],tiers=[];let prior=1;
  [...tierRowsContainer.children].forEach((row,i)=>{
   const maxInput=row.querySelector('.tier-max'),rateInput=row.querySelector('.tier-rate');
@@ -1008,8 +1028,22 @@ function getTierDefinition(){
  if(!tiers.length)errors.push('יש להגדיר לפחות מדרגת מחיר אחת.');
  return {active:true,tiers,errors};
 }
+function validCustomUserRate(){
+ const raw=q('userCustomRate').value.trim();
+ const n=Number(raw);
+ return raw!==''&&Number.isInteger(n)&&n>=0&&n<=1000000;
+}
+function additionalUserRate(){
+ const n=Number(q('userCustomRate').value);
+ return validCustomUserRate()?n:USER;
+}
 function computeTierPrice(userCount){
- const n=Math.max(1,Number(userCount)||1),definition=getTierDefinition();
+ const n=Math.max(1,Number(userCount)||1);
+ if(q('userCustomMode').checked){
+  const unitPrice=additionalUserRate();
+  return {active:false,custom:true,unitPrice,total:Math.round(Math.max(0,n-1)*unitPrice*100)/100,segments:[],errors:validCustomUserRate()?[]:['יש להזין מחיר אחיד תקין למשתמש נוסף.']};
+ }
+ const definition=getTierDefinition();
  if(!definition.active||definition.errors.length)return {active:definition.active,total:Math.max(0,n-1)*USER,segments:[],errors:definition.errors};
  let total=0,prior=1;const segments=[];
  for(const tier of definition.tiers){
@@ -1022,13 +1056,45 @@ function computeTierPrice(userCount){
  return {active:true,total,segments,errors:[],fallback:beyond?{start:prior+1,end:n,rate:USER,units:beyond}:null,lastEnd:prior};
 }
 addTierRow(30,59);addTierRow(60,49);
-q('useTieredUsers').addEventListener('change',calc);
+q('useTieredUsers').addEventListener('change',()=>{
+ if(q('useTieredUsers').checked)q('userCustomMode').checked=false;
+ calc();
+});
+q('userCustomMode').addEventListener('change',()=>{
+ if(q('userCustomMode').checked)q('useTieredUsers').checked=false;
+ calc();
+});
+q('userCustomRate').addEventListener('input',()=>{
+ // Editing the price is enough: automatically select flat custom rate.
+ q('userCustomMode').checked=true;
+ q('useTieredUsers').checked=false;
+ calc();
+});
 q('addUserTier').addEventListener('click',()=>{
  const rows=[...tierRowsContainer.querySelectorAll('.tier-max')];
  const last=Number(rows.at(-1)?.value)||1;
  addTierRow(Math.min(100000,Math.max(2,last+30)),49);calc();
 });
 window.arboxUserTiers={getDefinition:getTierDefinition,compute:computeTierPrice};
+// v5.23: the standard "ניהול מרשמים" checkbox is the only removal control.
+// If it is unchecked, clear digital physicians and the related launch settings
+// BEFORE the global input -> calc listener rechecks the module prerequisite.
+// Manually checking it does not enable digital physicians (manual-only module).
+function onRxBaseCheckbox(event){
+ if(!event.target.checked){
+  q('rxDigital').value='0';
+  q('scope_rxDigital').checked=false;
+  q('scope_rxBase').checked=false;
+  q('rxBaseAutoAdded').value='0';
+  q('rxLaunch').checked=false;
+  q('rxLaunchAcceptedDate').value='';
+  q('rxDoctorRate').value='110';
+ } else {
+  q('rxBaseAutoAdded').value='0'; // explicit manual selection
+ }
+}
+q('rxBase')?.addEventListener('input',onRxBaseCheckbox);
+q('rxBase')?.addEventListener('change',onRxBaseCheckbox);
 q('rxLaunch')?.addEventListener('change',e=>{
  if(e.target.checked){
   if(!rxLaunchAvailable()){e.target.checked=false;alert('הטבת ההשקה למרשמים ניתנת להצעה רק עד 28.02.2027.');}
@@ -1097,10 +1163,13 @@ if(q('financeGrowPlan'))q('financeGrowPlan').disabled=!financeNeedsClearing||!cl
 if(q('financePelecardPlan'))q('financePelecardPlan').disabled=!financeNeedsClearing||clearingIsGrow;
 let tierResult=computeTierPrice(u),addUsers=tierResult.total;
 q('userTierControls').classList.toggle('hidden',!tierResult.active);
+q('userCustomPricePanel').classList.toggle('hidden',u<=1);
+q('userCustomPricePanel').classList.toggle('is-active',!!tierResult.custom);
+q('userCustomPreview').textContent=u>1&&tierResult.custom?`${u-1} משתמשים נוספים × ${money(tierResult.unitPrice)} = ${money(tierResult.total)} לחודש`:'';
 q('tierPricingPreview').textContent=!tierResult.active?'':tierResult.errors.length?tierResult.errors.join('\n'):(tierResult.segments.map(t=>`משתמשים ${t.start}–${t.end}: ${money(t.rate)} למשתמש | ${t.units} מחויבים`).join('\n')+(tierResult.fallback?`\nמשתמשים ${tierResult.fallback.start}–${tierResult.fallback.end}: ${money(USER)} למשתמש (ברירת מחדל)`:'' )+`\nסה״כ משתמשים נוספים: ${money(tierResult.total)} לחודש`);
 const roundHours=h=>Math.floor(h)+(h-Math.floor(h)>=0.5?1:0);impl=roundHours(impl);let tb=roundHours(trainBase(u)+trainAdd),tp=Math.round(tb*RATE),meet=Math.ceil(tb/1.5),ip=impl*RATE;let tr=q('travel').value,travel=tr==='custom'?0:Number(tr);let mig=migration();document.querySelectorAll('.mig').forEach(e=>e.classList.toggle('hidden',q('migReq').value!=='yes'));q('migWarn').classList.toggle('hidden',!mig.custom);q('migWarn').textContent=mig.custom?mig.text:'';let sumTeam=nval('managers')+nval('secretaries')+nval('therapists');q('userMismatch').classList.toggle('hidden',!(u>=3&&sumTeam!==u));q('userMismatch').textContent=sumTeam<u?`טרם הושלמה חלוקת הצוות: הוזנו ${sumTeam} מתוך ${u} משתמשים. לצורך חישוב זמני, ${u-sumTeam} המשתמשים שטרם סווגו מחושבים כמטפלים. יש להשלים את החלוקה לפני העברת ההצעה.`:`שגיאה בחלוקת הצוות: הוזנו ${sumTeam} משתמשים מתוך ${u} רישיונות. יש לתקן את הכמויות לפני העברת ההצעה.`;
 q('packagePrice').textContent=money(packageP);q('usersPrice').textContent=money(addUsers);q('branchesPrice').textContent=money(branchPrice);q('monthly').textContent=money(packageP+addUsers+branchPrice);q('implHours').textContent=impl.toFixed(2).replace(/\.00$/,'');q('implPrice').textContent=money(ip);q('trainHours').textContent=tb.toFixed(2).replace(/\.00$/,'');q('meetings').textContent=meet;q('trainPrice').textContent=money(tp);q('travelPrice').textContent=tr==='custom'?'תמחור פרטני':money(travel);q('migPrice').textContent=mig.custom?'תמחור פרטני':money(mig.price);q('oneTime').textContent=(tr==='custom'||mig.custom)?'נדרש תמחור פרטני':money(ip+tp+travel+mig.price);q('summaryWarn').innerHTML=(tr==='custom'||mig.custom)?'<div class="warn">יש רכיב הדורש תמחור פרטני ולכן הסה״כ החד־פעמי אינו מוצג.</div>':'';
-let financeDesc=financeSelected?`\nהנהלת חשבונות: הפקת חשבוניות ומסמכים חשבונאיים מתוך המערכת בלבד.${financeNeedsClearing?' נדרש גם חיבור נפרד לממשק סליקה מול '+q('financeProvider').value+' בתשלום ישיר לספק צד ג׳.':''} שירותי הסליקה והעמלות אינם כלולים במחיר.`:'';let packageDesc=`חבילת Arbox Clinics: ${money(packageP)} לחודש (כולל משתמש ראשי וסניף ראשי אחד)`;let apiDesc=apiSelection().totalCalls?`\nAPI: ${apiDescription()} · ${moduleClientPriceText(mods.find(m=>m.id==='api'))}.`:'';let waDesc=waSeparateMonthly?`\nWhatsApp לא רשמי: ${money(waSeparateMonthly)} לחודש בחיוב נפרד, מחוץ לחבילה השנתית וללא הנחה שנתית.`:'';let branchesDesc=bq?`\nעלות ${bq} סניפים נוספים: ${money(branchPrice)} לחודש`:'';let usersDesc=u>1?`עלות ${u-1} משתמשים נוספים: ${money(addUsers)} לחודש${tierResult.active?' (תמחור מדורג)':''}`:'';let migrationText=q('migReq').value==='yes'&&!mig.custom?`\n\nהסבה / ייבוא נתונים – ${money(mig.price)}\nהמחיר מתייחס להסבה לבסיס נתונים אחד וכולל את הישויות הבאות:\n• ${mig.text}`:'';q('quote').innerText=`${packageDesc}\n${usersDesc}${branchesDesc}${financeDesc}${apiDesc}${waDesc}\n\n${isAnnualBilling()?'עלות חודשית לחישוב המנוי השנתי':'סה״כ חודשי'}: ${money(packageP+addUsers+branchPrice)}\n\nאפיון, הקמה והטמעה – ${money(ip)}\nעד ${impl.toFixed(2).replace(/\.00$/,'')} שעות עבודה.\n\nהדרכה והכשרת צוות – ${money(tp)}\nעד ${tb.toFixed(2).replace(/\.00$/,'')} שעות הדרכה, במסגרת של עד ${meet} פגישות.${travel?`\n\nהגעה לאתר הלקוח – ${money(travel)}`:''}${tr==='custom'?`\n\nהגעה לאתר הלקוח – תמחור פרטני`:''}${migrationText}\n\n${(tr==='custom'||mig.custom)?'סה״כ חד־פעמי: נדרש תמחור פרטני':'סה״כ חד־פעמי: '+money(ip+tp+travel+mig.price)}`}
+let financeDesc=financeSelected?`\nהנהלת חשבונות: הפקת חשבוניות ומסמכים חשבונאיים מתוך המערכת בלבד.${financeNeedsClearing?' נדרש גם חיבור נפרד לממשק סליקה מול '+q('financeProvider').value+' בתשלום ישיר לספק צד ג׳.':''} שירותי הסליקה והעמלות אינם כלולים במחיר.`:'';let packageDesc=`חבילת Arbox Clinics: ${money(packageP)} לחודש (כולל משתמש ראשי וסניף ראשי אחד)`;let apiDesc=apiSelection().totalCalls?`\nAPI: ${apiDescription()} · ${moduleClientPriceText(mods.find(m=>m.id==='api'))}.`:'';let waDesc=waSeparateMonthly?`\nWhatsApp לא רשמי: ${money(waSeparateMonthly)} לחודש בחיוב נפרד, מחוץ לחבילה השנתית וללא הנחה שנתית.`:'';let branchesDesc=bq?`\nעלות ${bq} סניפים נוספים: ${money(branchPrice)} לחודש`:'';let usersDesc=u>1?`עלות ${u-1} משתמשים נוספים: ${money(addUsers)} לחודש${tierResult.active?' (תמחור מדורג)':tierResult.custom?` (מחיר אחיד מותאם: ${money(tierResult.unitPrice)} למשתמש)`:''}`:'';let migrationText=q('migReq').value==='yes'&&!mig.custom?`\n\nהסבה / ייבוא נתונים – ${money(mig.price)}\nהמחיר מתייחס להסבה לבסיס נתונים אחד וכולל את הישויות הבאות:\n• ${mig.text}`:'';q('quote').innerText=`${packageDesc}\n${usersDesc}${branchesDesc}${financeDesc}${apiDesc}${waDesc}\n\n${isAnnualBilling()?'עלות חודשית לחישוב המנוי השנתי':'סה״כ חודשי'}: ${money(packageP+addUsers+branchPrice)}\n\nאפיון, הקמה והטמעה – ${money(ip)}\nעד ${impl.toFixed(2).replace(/\.00$/,'')} שעות עבודה.\n\nהדרכה והכשרת צוות – ${money(tp)}\nעד ${tb.toFixed(2).replace(/\.00$/,'')} שעות הדרכה, במסגרת של עד ${meet} פגישות.${travel?`\n\nהגעה לאתר הלקוח – ${money(travel)}`:''}${tr==='custom'?`\n\nהגעה לאתר הלקוח – תמחור פרטני`:''}${migrationText}\n\n${(tr==='custom'||mig.custom)?'סה״כ חד־פעמי: נדרש תמחור פרטני':'סה״כ חד־פעמי: '+money(ip+tp+travel+mig.price)}`}
 // Section 8: read-only presentation of existing calculated results; no pricing formulas changed.
 function updateHubspotSummary(){
  const selectedModules=mods.filter(includedModule).map(m=>{
@@ -1129,6 +1198,7 @@ function updateHubspotSummary(){
  `• חבילה ומודולים: ${q('packagePrice').textContent} לחודש`,
   `• משתמשים נוספים: ${q('usersPrice').textContent} לחודש`,
   ...(computeTierPrice(u).active?['• מדרגות מחיר: ',...computeTierPrice(u).segments.map(t=>`  - משתמשים ${t.start}–${t.end}: ${t.rate} ₪ ליחידה`),...(computeTierPrice(u).fallback?[`  - משתמשים ${computeTierPrice(u).fallback.start} ומעלה: ${USER} ₪ ליחידה`]:[])]:[]),
+  ...(computeTierPrice(u).custom?[`• מחיר אחיד מותאם למשתמש נוסף: ${money(computeTierPrice(u).unitPrice)} לחודש`]:[]),
  `• סניפים נוספים: ${q('branchesPrice').textContent} לחודש`,
  ...(rxPricingSummary().includedBase?[`• מודול מרשמים: 45 ₪ לחודש למערכת`]:[]),
  ...(rxPricingSummary().count?[`• מרשמים דיגיטליים: ${rxPricingSummary().count} מנפיקים × ${money(rxAgreedRate())} לרופא`]:[]),
@@ -1251,7 +1321,7 @@ q('copyHubspot').addEventListener('click',async()=>{
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
 </script>
 <div id="proposalModal" class="p-modal" hidden aria-hidden="true">
-  <div class="p-toolbar"><strong>תצוגה מקדימה — הצעת מחיר 5.21</strong><span>עריכה מלאה של פריטים, סכומים וטבלאות · יש לאמת סיכומים לאחר עריכה ידנית</span><button type="button" id="toggleProposalEdit" aria-pressed="false">עריכת תוכן ההצעה</button><button type="button" id="closeProposal">סגירה</button><button type="button" id="printProposal">שמירת PDF</button></div>
+  <div class="p-toolbar"><strong>תצוגה מקדימה — הצעת מחיר 5.23</strong><span>עריכה מלאה של פריטים, סכומים וטבלאות · יש לאמת סיכומים לאחר עריכה ידנית</span><button type="button" id="toggleProposalEdit" aria-pressed="false">עריכת תוכן ההצעה</button><button type="button" id="closeProposal">סגירה</button><button type="button" id="printProposal">שמירת PDF</button></div>
   <p id="proposalEditNote" class="p-editor-notice" hidden>מצב עריכה מלאה: לחץ על כל כותרת, פסקה, תא טבלה, שורת עלות או סכום כדי לערוך. ניתן להוסיף שורות, פסקאות וסעיפים, וגם להסיר פריטים. עריכת סכום ידנית במסמך אינה מעדכנת את נוסחאות המחשבון או את סכומי הסיכום האחרים — יש לתאם ביניהם ידנית לפני שליחה. עריכות נשמרות בארכיון וייכללו ב־PDF וב־Word. ניתן לבחור פסקה או תא בטבלה ולשנות את גודל הטקסט, או לסמן החלה על שורת טבלה שלמה.</p>
   <div id="v54EditorTools" class="v54-editor-tools" hidden role="toolbar" aria-label="כלי עריכת הצעת מחיר">
     <span id="v54SelectionHint">בחר פריט במסמך כדי לערוך או להוסיף לידו</span>
@@ -1483,6 +1553,7 @@ function validateProposal(){
  }
  const tiers=window.arboxUserTiers?.getDefinition();
  if(tiers?.active&&tiers.errors.length)errs.push(...tiers.errors);
+ if(q('userCustomMode').checked&&users>1&&!validCustomUserRate())errs.push('יש להזין מחיר אחיד תקין למשתמש נוסף (0–1,000,000 ₪, סכום שלם).');
  return errs;
 }
 
@@ -1518,7 +1589,8 @@ function updateProposalAmounts(){
   // Respect the original meeting count unless training hours were explicitly changed.
   // The calculator uses one meeting per 1.5 training hours, rounded upward.
   const meetings=Math.abs(trainHours-m.trainHoursOriginal)<0.00001?m.meetingsOriginal:Math.ceil(trainHours/1.5);
- const unit=read('proposalUserUnit',USER);
+ const unit=(()=>{const input=$('proposalUserUnit');if(!input||input.value.trim()==='')return m.userRate;
+  const n=Number(input.value);return Number.isFinite(n)&&n>=0?Math.round(n*100)/100:m.userRate;})();
  const impl=read('proposalImplAmount',m.implOriginal);
  const training=read('proposalTrainingAmount',m.trainingOriginal);
  let users=unit*m.extraUsers;
@@ -1600,7 +1672,7 @@ function updateProposalAmounts(){
  if(migrationLabel)migrationLabel.textContent='עלות ההסבה:';
  // Display any rate overrides only in the editor; do not include internal price-change logs in the customer PDF.
  const overrideSummary=[];
- if(!m.tiered&&m.extraUsers&&unit!==USER)overrideSummary.push(`מחיר למשתמש נוסף בהצעה: ${quoteMoney(unit)} לחודש`);
+ if(!m.tiered&&m.extraUsers&&unit!==m.userRate)overrideSummary.push(`מחיר למשתמש נוסף בהצעה: ${quoteMoney(unit)} לחודש`);
  if(impl!==m.implOriginal)overrideSummary.push(`מחיר ההטמעה בהצעה: ${quoteMoney(impl)}`);
  if(training!==m.trainingOriginal)overrideSummary.push(`מחיר ההדרכה בהצעה: ${quoteMoney(training)}`);
   if(Math.abs(implHours-m.implHoursOriginal)>0.00001)overrideSummary.push(`היקף ההטמעה בהצעה: ${formatHours(implHours)} שעות (במקום ${formatHours(m.implHoursOriginal)})`);
@@ -1694,7 +1766,7 @@ function createProposal(){
  <h3 class="p-monthly-cost-heading">${annualMode?'פירוט עלות המנוי השנתי:':'פירוט העלויות החודשיות:'}</h3>
  <table class="p-commercial-table p-cost-table"><tbody>
   <tr><td><strong>עלות המערכת</strong><br><small>חבילת הבסיס והמודולים שנבחרו${branches?', כולל סניפים נוספים':''}; משתמש ראשי כלול; המחירים ללא מע״מ</small></td><td class="p-currency"><span data-quote-money="system">${esc(systemMonthlyText)}</span></td></tr>
-  ${extraUserCount ? `<tr><td><strong>עלות משתמשים נוספים</strong><br><small>${extraUserCount?`${number(extraUserCount)} משתמשים נוספים מעבר למשתמש הראשי`:'אין משתמשים נוספים'}</small>${extraUserCount&&!tierPricingEnabled?`<label class="p-inline-price-edit p-edit-only">מחיר לחודש למשתמש נוסף (₪): <input id="proposalUserUnit" aria-label="מחיר למשתמש נוסף" type="number" min="0" max="1000000" step="1" value="${USER}"></label>`:''}</td><td class="p-currency"><span data-quote-money="users">${esc($('usersPrice').textContent)}</span></td></tr>` : ''}
+  ${extraUserCount ? `<tr><td><strong>עלות משתמשים נוספים</strong><br><small>${extraUserCount?`${number(extraUserCount)} משתמשים נוספים מעבר למשתמש הראשי`:'אין משתמשים נוספים'}</small>${extraUserCount&&!tierPricingEnabled?`<label class="p-inline-price-edit p-edit-only">מחיר לחודש למשתמש נוסף (₪): <input id="proposalUserUnit" aria-label="מחיר למשתמש נוסף" type="number" min="0" max="1000000" step="1" value="${tieredResult.custom?tieredResult.unitPrice:USER}"></label>`:''}</td><td class="p-currency"><span data-quote-money="users">${esc($('usersPrice').textContent)}</span></td></tr>` : ''}
   <tr class="p-cost-total"><td><strong data-quote-monthly-title>סך עלות חודשית</strong><br><small>כולל המערכת, המשתמשים וכל המודולים שנבחרו</small></td><td class="p-currency"><span data-quote-money="monthlyGross">${esc($('monthly').textContent)}</span></td></tr>
   <tr class="p-monthly-discount-explicit" hidden><td><strong>הנחה חודשית <span data-discount-month-label></span> למשך <span data-discount-month-count></span> חודשים</strong></td><td class="p-currency">−<span data-quote-money="monthlySavings"></span></td></tr>
   <tr class="p-monthly-discount p-discount-highlight" hidden><td><strong data-monthly-promo-title>סך עלות חודשית בתקופת ההנחה</strong><br><small>מהחודש ה־<span data-discount-after-month></span> ואילך: <span data-quote-money="monthlyGross"></span> לחודש</small></td><td class="p-currency"><span data-quote-money="monthlyNet"></span></td></tr>
@@ -1761,7 +1833,7 @@ function createProposal(){
  <div class="p-sign"><div>שם החברה / ח.פ.</div><div>שם מלא / תפקיד</div><div>תאריך</div><div>חתימה וחותמת</div></div></section>
  <div class="p-footer"><span>Arbox.co.il</span><span>Arbox Clinics הצעת מחיר</span></div>
  ${additionalPrice}`;
- initProposalEdits({system:systemMonthly,extraUsers:extraUserCount,
+ initProposalEdits({system:systemMonthly,extraUsers:extraUserCount,userRate:tieredResult.custom?tieredResult.unitPrice:USER,
    implOriginal:Number($('implPrice').textContent.replace(/[^\d.-]/g,''))||0,
    trainingOriginal:Number($('trainPrice').textContent.replace(/[^\d.-]/g,''))||0,
     implHoursOriginal:Number($('implHours').textContent)||0,
@@ -2133,6 +2205,19 @@ $('printProposal').addEventListener('click',()=>{
     document.querySelectorAll('#mods [id^="benefit_"]').forEach(el=>{el.checked=false;});
     document.querySelectorAll('#mods [id^="customShowDiscount_"]').forEach(el=>{el.checked=false;});
     document.querySelectorAll('#mods [id^="customPrice_"]').forEach(el=>{el.value='';});
+    // v5.23: Reset all prescription state before restoring older saved proposals.
+    // Never inherit the current page's digital-physician count, base module,
+    // offer, scopes, or auto-add flag when switching saved proposals.
+    // These defaults are set before tier-row buttons (which trigger calc).
+    for(const id of ['rxBase','rxLaunch','scope_rxBase','scope_rxDigital']) {
+      if($(id))$(id).checked=false;
+    }
+    for(const [id,value] of Object.entries({
+      rxDigital:'0',rxDoctorRate:'110',rxBaseAutoAdded:'0',rxLaunchAcceptedDate:''
+    })) { if($(id))$(id).value=value; }
+    // v5.24: never inherit flat custom pricing from a different archived proposal.
+    $('userCustomMode').checked=false;
+    $('userCustomRate').value=String(USER);
     // Tier rows are dynamic and must exist before their inputs can be assigned.
     const tierContainer = $('userTierRows');
     if (tierContainer) {
