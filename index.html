@@ -3353,10 +3353,10 @@ body.arbox-hubspot-export .p-sheet .p-tier-edit-control{display:none!important}
 </style>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<!-- v5.26 uses native Chromium SVG/foreignObject rendering; no external html2pdf script required. -->
 
-<style id="arboxPrintParityV525">
-/* v5.25: detached preview for print-layout raster export; no visual change in editor. */
+<style id="arboxPrintParityV526">
+/* v5.26: detached print preview with browser-native bidirectional text rendering. */
 .arbox-export-stage{direction:rtl;box-sizing:border-box;width:182mm!important;background:white!important;color:#172238;font-family:Arial,sans-serif}
 .arbox-export-stage .p-sheet{box-sizing:border-box;width:182mm!important;max-width:182mm!important;min-width:0!important;margin:0!important;padding:0!important;box-shadow:none!important;border:0!important;border-radius:0!important;background:white!important;overflow:visible!important}
 .arbox-export-stage .p-sheet .p-cover{width:100%!important;box-sizing:border-box!important}
@@ -3367,7 +3367,7 @@ body.arbox-hubspot-export .p-sheet .p-tier-edit-control{display:none!important}
 .arbox-export-stage .p-sheet .v54-editor-tools{display:none!important}
 </style>
 
-<script id="arboxHubspotPrintParityV525">
+<script id="arboxHubspotPrintParityV526">
 (() => {
   'use strict';
   const API = 'https://blww9zbtpc.execute-api.eu-west-1.amazonaws.com/quote';
@@ -3512,8 +3512,66 @@ body.arbox-hubspot-export .p-sheet .p-tier-edit-control{display:none!important}
     return 'data:application/pdf;base64,'+btoa(chunks.join(''));
   }
 
+  // v5.26: Render with the browser's native HTML bidi/line-breaking engine,
+  // rather than html2canvas's text-segmentation and canvas fillText emulation.
+  // The same detached, print-styled DOM remains the source of page-break measurements.
+  // A data-URI SVG foreignObject is used intentionally: in Chromium a blob-URI
+  // foreignObject can taint the destination canvas even with local resources.
+  async function nativeLayoutImage(stage, clone) {
+    const w=Math.ceil(stage.getBoundingClientRect().width);
+    const h=Math.ceil(Math.max(stage.scrollHeight,clone.getBoundingClientRect().bottom-stage.getBoundingClientRect().top));
+    if(!w || !h || h>32000)throw Error('המסמך ארוך מדי לשמירה אוטומטית בדפדפן. השתמשו בשמירה ל-PDF דרך הדפסה.');
+    const host=document.createElement('div');
+    host.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
+    host.style.cssText=`width:${w}px;height:${h}px;position:relative;overflow:hidden;background:#fff;`;
+    const copy=stage.cloneNode(true);
+    copy.style.cssText='position:relative;left:0;top:0;z-index:auto;pointer-events:none;width:182mm;';
+    // Match each original DOM element to its copy. Inlining the final computed
+    // styles gives the foreignObject the same RTL, font, spacing and wrapping
+    // as the visible preview, even without CSSOM stylesheets in the SVG image.
+    const orig=document.createTreeWalker(stage,NodeFilter.SHOW_ELEMENT);
+    const dest=document.createTreeWalker(copy,NodeFilter.SHOW_ELEMENT);
+    let objects=0;
+    while(orig.nextNode() && dest.nextNode()) {
+      const src=orig.currentNode, dst=dest.currentNode;
+      objects++;
+      if(src.tagName==='STYLE')continue;
+      const css=getComputedStyle(src);
+      const parts=[];
+      for(let i=0;i<css.length;i++){
+        const prop=css[i],value=css.getPropertyValue(prop);
+        if(value)parts.push(`${prop}:${value}`);
+      }
+      dst.setAttribute('style',parts.join(';'));
+    }
+    if(objects>12000)throw Error('המסמך מורכב מדי להפקה אוטומטית בטוחה.');
+    // SVG cannot render a live HTML canvas. Convert any such element to an
+    // image. Do not mutate the real proposal or its on-screen editable copy.
+    const originalCanvases=Array.from(stage.querySelectorAll('canvas'));
+    const copyCanvases=Array.from(copy.querySelectorAll('canvas'));
+    copyCanvases.forEach((c,i)=>{
+      const im=document.createElement('img');
+      im.src=originalCanvases[i].toDataURL('image/png');
+      im.setAttribute('style',c.getAttribute('style')||'');
+      c.replaceWith(im);
+    });
+    host.appendChild(copy);
+    const markup=new XMLSerializer().serializeToString(host);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}">${markup}</foreignObject></svg>`;
+    const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    const img=await new Promise((resolve,reject)=>{
+      const value=new Image();
+      value.onload=()=>resolve(value);
+      value.onerror=()=>reject(new Error('לא ניתן לצלם את ההצעה במנגנון התצוגה המקורי של הדפדפן.'));
+      value.src=url;
+    });
+    return {img,w,h};
+  }
+
   async function makePrintLayoutPdf(sheet) {
-    if(typeof html2pdf!=='function')throw Error('ספריית הפקת PDF לא נטענה. ניתן לשמור PDF דרך הדפסה רגילה.');
+    if(!window.XMLSerializer || !window.SVGForeignObjectElement){
+      throw Error('הדפדפן אינו תומך בהפקת RTL מדויקת. השתמשו ב״שמור PDF״.');
+    }
     const {stage,clone}=buildStage(sheet);
     try{
       await document.fonts.ready;
@@ -3522,44 +3580,43 @@ body.arbox-hubspot-export .p-sheet .p-tier-edit-control{display:none!important}
         return new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});});
       }));
       const boundaries=pageBreaks(stage,clone);
-      // Save diagnostic metrics for the local visual-regression test, never sent to HubSpot.
-      window.arboxV525LastPages={count:boundaries.length-1,cuts:boundaries.slice(),fullHeight:stage.scrollHeight};
-      const source=stage.cloneNode(true);
-      source.style.position='relative';source.style.left='auto';source.style.top='auto';source.style.zIndex='auto';
-      const worker=html2pdf().set({
-        margin:0, image:{type:'jpeg',quality:0.96},
-        html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false,scrollX:0,scrollY:0},
-        jsPDF:{unit:'mm',format:[182,271]}, pagebreak:{mode:[]}
-      }).from(source).toCanvas();
-      const fullCanvas=await worker.get('canvas');
-      if(!fullCanvas?.width||!fullCanvas?.height)throw Error('לא נוצרה תמונת PDF תקינה');
-      const cssHeight=Math.max(stage.scrollHeight,clone.getBoundingClientRect().bottom-stage.getBoundingClientRect().top);
-      const sx=fullCanvas.width/CONTENT_W,sy=fullCanvas.height/cssHeight;
-      // Abort, rather than upload a malformed PDF, if html2pdf reflowed the cloned sheet.
-      const renderedCssHeight=fullCanvas.height/sx;
-      if(!Number.isFinite(renderedCssHeight)||Math.abs(renderedCssHeight/cssHeight-1)>0.08){
-        throw Error('הספרייה שינתה את פריסת ההצעה בזמן צילום ה-PDF. לא הועלה קובץ פגום; אפשר לשמור דרך ״שמור PDF״.');
-      }
-      const w=Math.round(PAGE_W*ENCODE_SCALE),h=Math.round(PAGE_H*ENCODE_SCALE);
-      const ctxCanvas=document.createElement('canvas');ctxCanvas.width=w;ctxCanvas.height=h;
-      const ctx=ctxCanvas.getContext('2d',{alpha:false});
-      if(!ctx)throw Error('לא ניתן לפתוח קנבס PDF');
+      window.arboxV525LastPages=window.arboxV526LastPages={count:boundaries.length-1,cuts:boundaries.slice(),fullHeight:stage.scrollHeight,renderer:'native-svg-foreignObject'};
+      const {img,w:sourceW,h:sourceH}=await nativeLayoutImage(stage,clone);
+      const canvas=document.createElement('canvas');
+      const width=Math.round(PAGE_W*ENCODE_SCALE), height=Math.round(PAGE_H*ENCODE_SCALE);
+      canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext('2d',{alpha:false});
+      if(!ctx)throw Error('לא ניתן ליצור משטח הדפסה.');
       const images=[];
       for(let i=0;i<boundaries.length-1;i++){
-        const a=boundaries[i],b=boundaries[i+1];
-        const sourceY=Math.max(0,Math.round(a*sy)),sourceH=Math.min(fullCanvas.height-sourceY,Math.round((b-a)*sy));
-        if(sourceH<1)continue;
+        const a=boundaries[i],b=Math.min(boundaries[i+1],sourceH);
+        if(b-a<1)continue;
         const drawH=(b-a)*ENCODE_SCALE;
-        if(drawH>CONTENT_H*ENCODE_SCALE+8)throw Error('עמוד ארוך מדי להדפסה תקינה');
-        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
-        // Native Chromium's page-margin headers and footers are recreated visually.
+        if(drawH>CONTENT_H*ENCODE_SCALE+8)throw Error('עמוד ארוך מדי להדפסה תקינה.');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+        // Maintain the established A4 margin box from v5.25.
         ctx.save();ctx.fillStyle='#4c607c';ctx.font=`${Math.round(11*ENCODE_SCALE)}px Arial`;
         ctx.textAlign='center';ctx.direction='ltr';
-        ctx.fillText('Arbox Clinics הצעת מחיר',w/2,26*ENCODE_SCALE);
-        ctx.fillText('Arbox.co.il',w/2,(PAGE_H-18)*ENCODE_SCALE);
+        ctx.fillText('Arbox Clinics הצעת מחיר',width/2,26*ENCODE_SCALE);
+        ctx.fillText('Arbox.co.il',width/2,(PAGE_H-18)*ENCODE_SCALE);
         ctx.restore();
-        ctx.drawImage(fullCanvas,0,sourceY,fullCanvas.width,sourceH,14*MM_PX*ENCODE_SCALE,13*MM_PX*ENCODE_SCALE,CONTENT_W*ENCODE_SCALE,drawH);
-        images.push({url:ctxCanvas.toDataURL('image/jpeg',0.94),w,h});
+        // Native SVG foreignObject performs Hebrew shaping and bidirectional
+        // layout before rasterization; html2canvas never paints individual words.
+        ctx.drawImage(img,0,a,sourceW,b-a,14*MM_PX*ENCODE_SCALE,13*MM_PX*ENCODE_SCALE,CONTENT_W*ENCODE_SCALE,drawH);
+        // Some browsers silently omit SVG foreignObject content.  Detect a
+        // blank first page and refuse to upload it rather than claiming success.
+        if(i===0){
+          const data=ctx.getImageData(0,0,width,height).data;
+          let ink=0;
+          for(let y=Math.round(height*0.08);y<height*0.9;y+=13){
+            for(let x=Math.round(width*0.12);x<width*0.88;x+=13){
+              const k=(y*width+x)*4;
+              if(Math.min(data[k],data[k+1],data[k+2])<145)ink++;
+            }
+          }
+          if(ink<35)throw Error('הדפדפן לא הציג את תוכן המסמך בצילום ה-PDF. לא נשלח קובץ ריק. אפשר להשתמש ב״שמור PDF״.');
+        }
+        images.push({url:canvas.toDataURL('image/jpeg',0.94),w:width,h:height});
       }
       const pdf=jpegPdf(images);
       if(pdf.length<2000||pdf.length>19_000_000)throw Error('גודל קובץ ה-PDF אינו תקין. ניתן לשמור בהדפסה רגילה.');
@@ -3586,11 +3643,11 @@ body.arbox-hubspot-export .p-sheet .p-tier-edit-control{display:none!important}
       else if(out.error==='contact_not_found')alert('לא נמצא קונטקט ב-HubSpot עם האימייל '+email);
       else alert('השמירה נכשלה: '+(out.message||out.error||res.status));
     } catch(err){
-      console.error('Arbox PDF v5.25 export failed',err);
+      console.error('Arbox PDF v5.26 export failed',err);
       alert('שמירה אוטומטית נכשלה לפני העלאת קובץ: '+(err.message||err)+'\nאפשר להשתמש ב״שמור PDF״ להפקה דרך הדפדפן.');
     } finally {btn.disabled=false;btn.textContent=label;}
   }
-  window.arboxV525PrintLayout={buildStage,pageBreaks,jpegPdf,makePrintLayoutPdf};
+  window.arboxV525PrintLayout=window.arboxV526PrintLayout={buildStage,pageBreaks,jpegPdf,nativeLayoutImage,makePrintLayoutPdf};
   const anchor=$('printProposal');
   if(anchor){
     const btn=anchor.cloneNode(false);btn.id='saveToHubspot';btn.textContent='שמירה ב-HubSpot';
